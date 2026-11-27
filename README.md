@@ -54,3 +54,13 @@ El sistema permite consultar el inventario, filtrar registros por estado (Dispon
 El proyecto sigue una arquitectura modular en Windows con config para la configuracion general de Django y vehiculos para la aplicacion del dominio, incluyendo migrations, management, static/vehiculos, templates/vehiculos, urls, views, admin.py, forms.py, models.py y tests.py.
 
 En el modelo de datos, Marca agrupa las marcas fabricantes, Caracteristica representa atributos asociados a los vehiculos, Vehiculo centraliza el catalogo y Venta registra las operaciones de venta vinculadas a los vehiculos, con formularios ModelForm, validaciones clean_* y grupos administradores y consultores.
+
+Para instalar y ejecutar el proyecto localmente en Windows con PowerShell dentro de la carpeta del proyecto, crea y activa el entorno virtual venv, instala dependencias y aplica migraciones y datos iniciales:
+
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python manage.py makemigrations
+python manage.py migrate
+python manage.py cargar_datos_iniciales
+python manage.py runserver
