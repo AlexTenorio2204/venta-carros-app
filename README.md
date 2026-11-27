@@ -48,3 +48,5 @@ Aplicación web desarrollada en **Django** para la gestión de inventario y vent
 # AutoVentas Django (venta-carros-app)
 
 Aplicacion web desarrollada en Django para la gestion de un catalogo de vehiculos, marcas, caracteristicas y ventas, con control de acceso por roles (administradores y consultores), carga inicial de datos y flujo CRUD modular.
+
+El sistema permite consultar el inventario, filtrar registros por estado (Disponible, Vendido, etc.), administrar las cuatro entidades principales (Marca, Caracteristica, Vehiculo y Venta) y aplicar restricciones segun el rol y la propiedad del registro.
