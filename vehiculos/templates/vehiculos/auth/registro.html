@@ -1,0 +1,13 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}Registro de usuario{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Crear cuenta nueva</h2>
+    <p>Al registrarte se te asignará automáticamente el grupo <strong>consultores</strong>.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Registrarme</button>
+    </form>
+</div>
+{% endblock %}

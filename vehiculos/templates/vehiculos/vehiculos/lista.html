@@ -1,0 +1,63 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}Catálogo de Vehículos{% endblock %}
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <h2>Catálogo de Vehículos</h2>
+        {% if perms.vehiculos.add_vehiculo %}
+            <a href="{% url 'vehiculo_create' %}" class="btn">+ Nuevo Vehículo</a>
+        {% endif %}
+    </div>
+
+    <form method="get" style="margin-bottom:1rem;">
+        <label for="estado">Filtrar por estado:</label>
+        <select name="estado" id="estado" onchange="this.form.submit()" style="display:inline-block; width:auto;">
+            <option value="">-- Todos --</option>
+            {% for codigo, etiqueta in estados %}
+                <option value="{{ codigo }}" {% if estado_actual == codigo %}selected{% endif %}>{{ etiqueta }}</option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Precio (USD)</th>
+                <th>Estado</th>
+                <th>Registrado por</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in vehiculos %}
+            <tr>
+                <td><a href="{% url 'marca_detail' v.marca.pk %}">{{ v.marca.nombre }}</a></td>
+                <td><a href="{% url 'vehiculo_detail' v.pk %}">{{ v.modelo }}</a></td>
+                <td>{{ v.anio }}</td>
+                <td>${{ v.precio }}</td>
+                <td><span class="badge">{{ v.get_estado_display }}</span></td>
+                <td>{{ v.creado_por.username|default:"Sistema" }}</td>
+                <td>
+                    <a href="{% url 'vehiculo_detail' v.pk %}">Ver detalle</a>
+                    {% if perms.vehiculos.change_vehiculo %}
+                        {% if user.is_superuser or v.creado_por_id == user.id %}
+                            | <a href="{% url 'vehiculo_update' v.pk %}">Editar</a>
+                        {% endif %}
+                    {% endif %}
+                    {% if perms.vehiculos.delete_vehiculo %}
+                        {% if user.is_superuser or v.creado_por_id == user.id %}
+                            | <a href="{% url 'vehiculo_delete' v.pk %}">Eliminar</a>
+                        {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">No hay vehículos registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

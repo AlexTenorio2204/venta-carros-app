@@ -1,0 +1,28 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}{{ caracteristica.nombre }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>{{ caracteristica.nombre }}</h2>
+    <p><strong>Categoría:</strong> {{ caracteristica.get_categoria_display }}</p>
+    <p><strong>Descripción:</strong> {{ caracteristica.descripcion|default:"Sin descripción" }}</p>
+
+    <h3>Vehículos que incluyen esta característica</h3>
+    <ul>
+        {% for v in vehiculos %}
+            <li><a href="{% url 'vehiculo_detail' v.pk %}">{{ v }}</a> — ${{ v.precio }}</li>
+        {% empty %}
+            <li>Ningún vehículo tiene asignada esta característica todavía.</li>
+        {% endfor %}
+    </ul>
+
+    <div style="margin-top:1rem;">
+        <a href="{% url 'caracteristica_list' %}" class="btn btn-secondary">Volver a características</a>
+        {% if puede_editar %}
+            <a href="{% url 'caracteristica_update' caracteristica.pk %}" class="btn">Editar</a>
+        {% endif %}
+        {% if puede_eliminar %}
+            <a href="{% url 'caracteristica_delete' caracteristica.pk %}" class="btn btn-danger">Eliminar</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}Características{% endblock %}
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Características de Equipamiento</h2>
+        {% if perms.vehiculos.add_caracteristica %}
+            <a href="{% url 'caracteristica_create' %}" class="btn">+ Nueva Característica</a>
+        {% endif %}
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in caracteristicas %}
+            <tr>
+                <td><a href="{% url 'caracteristica_detail' c.pk %}">{{ c.nombre }}</a></td>
+                <td><span class="badge">{{ c.get_categoria_display }}</span></td>
+                <td>{{ c.descripcion|truncatewords:12 }}</td>
+                <td>
+                    <a href="{% url 'caracteristica_detail' c.pk %}">Ver detalle</a>
+                    {% if perms.vehiculos.change_caracteristica %}
+                        | <a href="{% url 'caracteristica_update' c.pk %}">Editar</a>
+                    {% endif %}
+                    {% if perms.vehiculos.delete_caracteristica %}
+                        | <a href="{% url 'caracteristica_delete' c.pk %}">Eliminar</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No hay características registradas.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

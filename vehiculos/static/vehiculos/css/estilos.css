@@ -1,0 +1,163 @@
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    background-color: #f4f6f9;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+header {
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+header a {
+    color: #e2e8f0;
+    text-decoration: none;
+    margin-right: 1rem;
+    font-weight: 500;
+}
+
+header a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    background: #ffffff;
+}
+
+th, td {
+    border: 1px solid #d1d5db;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+}
+
+th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border-radius: 5px;
+    border: 1px solid #1d4ed8;
+    background-color: #1d4ed8;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn:hover {
+    background-color: #1e40af;
+}
+
+.btn-secondary {
+    background-color: #475569;
+    border-color: #475569;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    border-color: #dc2626;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #94a3b8;
+}
+
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+}
+
+.messages li {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    background-color: #dcfce7;
+    border: 1px solid #86efac;
+    color: #14532d;
+}
+
+.messages li.error {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+.messages li.info {
+    background-color: #e0f2fe;
+    border-color: #7dd3fc;
+    color: #0c4a6e;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+form p {
+    margin-bottom: 0.85rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    max-width: 480px;
+    padding: 0.45rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.errorlist {
+    color: #dc2626;
+    padding-left: 1.2rem;
+}

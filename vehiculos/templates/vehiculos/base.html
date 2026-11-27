@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Concesionaria | Venta de Vehículos{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'vehiculos/css/estilos.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <strong>AutoVentas Django</strong> &nbsp;|&nbsp;
+            <a href="{% url 'vehiculo_list' %}">Vehículos</a>
+            <a href="{% url 'marca_list' %}">Marcas</a>
+            <a href="{% url 'caracteristica_list' %}">Características</a>
+            <a href="{% url 'venta_list' %}">Ventas</a>
+            {% if user.is_staff %}
+                <a href="/admin/">Admin</a>
+            {% endif %}
+        </nav>
+        <div class="nav-user">
+            {% if user.is_authenticated %}
+                <span>Hola, <strong>{{ user.username }}</strong></span>
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+                <a href="{% url 'registro' %}" class="btn">Registrarse</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

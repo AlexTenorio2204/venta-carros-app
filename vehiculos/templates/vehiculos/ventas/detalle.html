@@ -1,0 +1,23 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}Venta #{{ venta.pk }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Detalle de Venta #{{ venta.pk }}</h2>
+    <p><strong>Vehículo vendido:</strong> <a href="{% url 'vehiculo_detail' venta.vehiculo.pk %}">{{ venta.vehiculo }}</a></p>
+    <p><strong>Cliente:</strong> {{ venta.cliente_nombre }} ({{ venta.cliente_email }})</p>
+    <p><strong>Método de pago:</strong> {{ venta.get_metodo_pago_display }}</p>
+    <p><strong>Fecha de venta:</strong> {{ venta.fecha_venta }}</p>
+    <p><strong>Monto final:</strong> ${{ venta.monto_final }}</p>
+    <p><strong>Vendedor responsable:</strong> {{ venta.creado_por.username|default:"Sistema" }}</p>
+
+    <div style="margin-top:1rem;">
+        <a href="{% url 'venta_list' %}" class="btn btn-secondary">Volver a ventas</a>
+        {% if puede_editar %}
+            <a href="{% url 'venta_update' venta.pk %}" class="btn">Editar</a>
+        {% endif %}
+        {% if puede_eliminar %}
+            <a href="{% url 'venta_delete' venta.pk %}" class="btn btn-danger">Eliminar</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

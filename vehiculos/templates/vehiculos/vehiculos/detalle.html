@@ -1,0 +1,41 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}{{ vehiculo }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>{{ vehiculo }}</h2>
+    <p><strong>Marca:</strong> <a href="{% url 'marca_detail' vehiculo.marca.pk %}">{{ vehiculo.marca.nombre }}</a> ({{ vehiculo.marca.pais_origen }})</p>
+    <p><strong>Año:</strong> {{ vehiculo.anio }}</p>
+    <p><strong>Precio:</strong> ${{ vehiculo.precio }}</p>
+    <p><strong>Estado:</strong> <span class="badge">{{ vehiculo.get_estado_display }}</span></p>
+    <p><strong>Fecha de ingreso:</strong> {{ vehiculo.fecha_ingreso }}</p>
+    <p><strong>Registrado por:</strong> {{ vehiculo.creado_por.username|default:"Sistema" }}</p>
+
+    <h3>Características incluidas</h3>
+    <ul>
+        {% for c in vehiculo.caracteristicas.all %}
+            <li><a href="{% url 'caracteristica_detail' c.pk %}">{{ c.nombre }}</a> ({{ c.get_categoria_display }})</li>
+        {% empty %}
+            <li>Sin características registradas.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Ventas asociadas a este vehículo</h3>
+    <ul>
+        {% for venta in ventas %}
+            <li><a href="{% url 'venta_detail' venta.pk %}">Venta #{{ venta.pk }}</a> — Cliente: {{ venta.cliente_nombre }} (${{ venta.monto_final }})</li>
+        {% empty %}
+            <li>Este vehículo aún no tiene ventas registradas.</li>
+        {% endfor %}
+    </ul>
+
+    <div style="margin-top:1rem;">
+        <a href="{% url 'vehiculo_list' %}" class="btn btn-secondary">Volver al listado</a>
+        {% if puede_editar %}
+            <a href="{% url 'vehiculo_update' vehiculo.pk %}" class="btn">Editar</a>
+        {% endif %}
+        {% if puede_eliminar %}
+            <a href="{% url 'vehiculo_delete' vehiculo.pk %}" class="btn btn-danger">Eliminar</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

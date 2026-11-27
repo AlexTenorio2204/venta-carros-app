@@ -1,0 +1,13 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}Eliminar Venta{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Confirmar eliminación</h2>
+    <p>¿Estás seguro de eliminar la venta <strong>#{{ venta.pk }}</strong> ({{ venta.vehiculo }})?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'venta_detail' venta.pk %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

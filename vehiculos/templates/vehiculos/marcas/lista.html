@@ -1,0 +1,42 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}Marcas de Vehículos{% endblock %}
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Marcas</h2>
+        {% if perms.vehiculos.add_marca %}
+            <a href="{% url 'marca_create' %}" class="btn">+ Nueva Marca</a>
+        {% endif %}
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>País de origen</th>
+                <th>Sitio web</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in marcas %}
+            <tr>
+                <td><a href="{% url 'marca_detail' m.pk %}">{{ m.nombre }}</a></td>
+                <td>{{ m.pais_origen }}</td>
+                <td>{% if m.sitio_web %}<a href="{{ m.sitio_web }}" target="_blank">{{ m.sitio_web }}</a>{% else %}-{% endif %}</td>
+                <td>
+                    <a href="{% url 'marca_detail' m.pk %}">Ver detalle</a>
+                    {% if perms.vehiculos.change_marca %}
+                        | <a href="{% url 'marca_update' m.pk %}">Editar</a>
+                    {% endif %}
+                    {% if perms.vehiculos.delete_marca %}
+                        | <a href="{% url 'marca_delete' m.pk %}">Eliminar</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No hay marcas registradas.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

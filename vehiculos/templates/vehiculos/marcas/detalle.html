@@ -1,0 +1,28 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}{{ marca.nombre }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Marca: {{ marca.nombre }}</h2>
+    <p><strong>País de origen:</strong> {{ marca.pais_origen }}</p>
+    <p><strong>Sitio web:</strong> {{ marca.sitio_web|default:"No especificado" }}</p>
+
+    <h3>Vehículos de esta marca</h3>
+    <ul>
+        {% for v in vehiculos %}
+            <li><a href="{% url 'vehiculo_detail' v.pk %}">{{ v.modelo }} ({{ v.anio }})</a> — ${{ v.precio }} [{{ v.get_estado_display }}]</li>
+        {% empty %}
+            <li>No existen vehículos registrados para esta marca.</li>
+        {% endfor %}
+    </ul>
+
+    <div style="margin-top:1rem;">
+        <a href="{% url 'marca_list' %}" class="btn btn-secondary">Volver a marcas</a>
+        {% if puede_editar %}
+            <a href="{% url 'marca_update' marca.pk %}" class="btn">Editar</a>
+        {% endif %}
+        {% if puede_eliminar %}
+            <a href="{% url 'marca_delete' marca.pk %}" class="btn btn-danger">Eliminar</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

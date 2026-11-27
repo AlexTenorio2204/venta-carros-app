@@ -1,0 +1,46 @@
+# Proyecto Django Individual — Venta de Vehículos (`venta-carros-app`)
+
+Aplicación web desarrollada en **Django** para la gestión de inventario y venta de vehículos de una concesionaria, siguiendo la arquitectura modular por paquetes (`models/`, `forms/`, `views/`, `urls/`) y control de acceso basado en grupos y permisos.
+
+## Modelo de Datos (4 Entidades)
+
+1. **`Marca`**: Fabricante del vehículo (`nombre`, `pais_origen`, `sitio_web`, `creado_por`).
+2. **`Caracteristica`**: Equipamiento opcional (`nombre`, `categoria` con `TextChoices`, `descripcion`, `creado_por`).
+3. **`Vehiculo`**: Unidad en inventario (`marca` FK con `related_name="vehiculos"`, `modelo`, `anio`, `precio` `DecimalField`, `estado` con `TextChoices`, `fecha_ingreso`, `caracteristicas` `ManyToManyField`, `creado_por`).
+4. **`Venta`**: Operación comercial (`vehiculo` FK con `related_name="ventas"`, `cliente_nombre`, `cliente_email`, `metodo_pago` con `TextChoices`, `fecha_venta`, `monto_final` `DecimalField`, `creado_por`).
+
+## Cómo levantar el proyecto desde cero (Windows)
+
+1. Extraer la carpeta `venta-carros-app` y abrir una terminal dentro de ella (o hacer doble clic en `iniciar_windows.bat`).
+2. Crear y activar el entorno virtual:
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   ```
+3. Instalar dependencias:
+   ```powershell
+   pip install -r requirements.txt
+   ```
+4. Aplicar migraciones:
+   ```powershell
+   python manage.py makemigrations
+   python manage.py migrate
+   ```
+5. Cargar grupos, permisos, usuarios y datos de prueba:
+   ```powershell
+   python manage.py cargar_datos_iniciales
+   ```
+6. Iniciar el servidor de desarrollo:
+   ```powershell
+   python manage.py runserver
+   ```
+   Abrir `http://127.0.0.1:8000/` en el navegador.
+
+## Usuarios de Prueba
+
+| Usuario | Contraseña | Grupo / Rol | Permisos principales |
+| :--- | :--- | :--- | :--- |
+| `admin` | `Admin1234*` | Superusuario | Acceso total al sistema y `/admin/` |
+| `gestor_admin` | `Gestor1234*` | `administradores` | Crear, editar y eliminar en las 4 tablas |
+| `asesor_ana` | `Asesor1234*` | `consultores` | Ver todo; crear vehículos y ventas; editar/eliminar solo los vehículos creados por ella |
+| `asesor_luis` | `Asesor1234*` | `consultores` | Ver todo; crear vehículos y ventas; editar/eliminar solo los vehículos creados por él |

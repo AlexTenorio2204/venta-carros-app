@@ -1,0 +1,14 @@
+{% extends "vehiculos/base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Iniciar sesión</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {{ form.as_p }}
+        <button type="submit" class="btn">Entrar</button>
+    </form>
+    <p>¿No tienes cuenta? <a href="{% url 'registro' %}">Regístrate aquí</a>.</p>
+</div>
+{% endblock %}
