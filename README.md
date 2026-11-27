@@ -64,3 +64,5 @@ python manage.py makemigrations
 python manage.py migrate
 python manage.py cargar_datos_iniciales
 python manage.py runserver
+
+Con el servidor activo puedes acceder a http://127.0.0.1:8000/ o http://127.0.0.1:8000/vehiculos/ para el catalogo y http://127.0.0.1:8000/admin/ para la administracion, manteniendo excluidos en .gitignore archivos locales como venv, __pycache__ y db.sqlite3 mientras conservas vehiculos/migrations.
