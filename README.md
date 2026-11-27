@@ -44,3 +44,7 @@ Aplicación web desarrollada en **Django** para la gestión de inventario y vent
 | `gestor_admin` | `Gestor1234*` | `administradores` | Crear, editar y eliminar en las 4 tablas |
 | `asesor_ana` | `Asesor1234*` | `consultores` | Ver todo; crear vehículos y ventas; editar/eliminar solo los vehículos creados por ella |
 | `asesor_luis` | `Asesor1234*` | `consultores` | Ver todo; crear vehículos y ventas; editar/eliminar solo los vehículos creados por él |
+
+# AutoVentas Django (venta-carros-app)
+
+Aplicacion web desarrollada en Django para la gestion de un catalogo de vehiculos, marcas, caracteristicas y ventas, con control de acceso por roles (administradores y consultores), carga inicial de datos y flujo CRUD modular.
