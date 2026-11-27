@@ -50,3 +50,5 @@ Aplicación web desarrollada en **Django** para la gestión de inventario y vent
 Aplicacion web desarrollada en Django para la gestion de un catalogo de vehiculos, marcas, caracteristicas y ventas, con control de acceso por roles (administradores y consultores), carga inicial de datos y flujo CRUD modular.
 
 El sistema permite consultar el inventario, filtrar registros por estado (Disponible, Vendido, etc.), administrar las cuatro entidades principales (Marca, Caracteristica, Vehiculo y Venta) y aplicar restricciones segun el rol y la propiedad del registro.
+
+El proyecto sigue una arquitectura modular en Windows con config para la configuracion general de Django y vehiculos para la aplicacion del dominio, incluyendo migrations, management, static/vehiculos, templates/vehiculos, urls, views, admin.py, forms.py, models.py y tests.py.
